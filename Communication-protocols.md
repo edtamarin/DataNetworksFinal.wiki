@@ -10,11 +10,15 @@ Where:
 * The message always ends with `\r\n`
 
 ### Server to client
-`<CODE>/<DATA0>:<DATA1>:...:<DATAn>\r\n`
+`<CODE>/<FLAG>/<DATA0>:<DATA1>:...:<DATAn>\r\n`
 
 Where:
 * Code is the response code from the server
+* Flag denotes whether there is data to be receiver afterwards ("+") or no ("-")
 * Everything else is the same
+
+### Data handling
+As described above, data is separated with a colon when multiple segments are to be sent. If there is no data to be sent, the data field contains a zero.
 
 ## Headers and codes
 ### Client to server
@@ -22,4 +26,21 @@ Where:
 * SELL - request to sell shares
 * BUY - request to buy shares
 * INFO - request for user info (what does he possess, how much etc.)
+* STKI - request stock list
 ### Server to client
+The codes for the server replies are as follows:
+* 101 : AUTH request failed. In that case no data is being sent.
+* 102 : SELL request failed. In the that case the reason for failure is being sent:
+    * SNF: stocks not found
+    * RTL: request too large (the shareholder doesn't have enough)
+* 103: BUY request failed. In the that case the reason for failure is being sent:
+    * SNF: stocks not found
+    * RTL: request too large (there's not enough stocks on the market for that)
+    * NEF: not enough funds for this operation
+* 104: INFO request failed.
+* 105: STKI request failed.
+* 201: AUTH request successful
+* 202: SELL request successful
+* 203: BUY request successful
+* 204: INFO request successful
+* 205: STKI request successful
