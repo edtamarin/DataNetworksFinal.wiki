@@ -27,6 +27,7 @@ As described above, data is separated with a colon when multiple segments are to
 * BUY - request to buy shares
 * INFO - request for user info (what does he possess, how much etc.)
 * STKI - request stock list
+* DEPT - deposit money
 ### Server to client
 The codes for the server replies are as follows:
 * 101 : AUTH request failed. In that case no data is being sent.
@@ -39,8 +40,10 @@ The codes for the server replies are as follows:
     * NEF: not enough funds for this operation
 * 104: INFO request failed.
 * 105: STKI request failed.
+* 106: DEPT request failed.
 * 201: AUTH request successful. No data is sent.
 * 202: SELL request successful. Returns updated info on user's stocks. Format: `stockName:quantity:expectedProfit`
 * 203: BUY request successful. Returns updated info on user's stocks.Format: `stockName:quantity:balance`
 * 204: INFO request successful. Returns info on user's stocks. Format: `stockName:quantity`, multiple messages possible
-* 205: STKI request successful. returns info on all stocks registered. Format: `stockName:quantity:sellingPrice`, multiple messages possible.
+* 205: STKI request successful. Returns info on all stocks registered. Format: `stockName:quantity:sellingPrice`, multiple messages possible.
+* 206: DEPT request successful. Returns balance.
