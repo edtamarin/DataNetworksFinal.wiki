@@ -39,8 +39,8 @@ The codes for the server replies are as follows:
     * NEF: not enough funds for this operation
 * 104: INFO request failed.
 * 105: STKI request failed.
-* 201: AUTH request successful
-* 202: SELL request successful
-* 203: BUY request successful
-* 204: INFO request successful
-* 205: STKI request successful
+* 201: AUTH request successful. No data is sent.
+* 202: SELL request successful. Returns updated info on user's stocks.
+* 203: BUY request successful. Returns updated info on user's stocks.
+* 204: INFO request successful. Returns info on user's stocks.
+* 205: STKI request successful. returns info on all stocks registered.
