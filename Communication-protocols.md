@@ -40,7 +40,7 @@ The codes for the server replies are as follows:
 * 104: INFO request failed.
 * 105: STKI request failed.
 * 201: AUTH request successful. No data is sent.
-* 202: SELL request successful. Returns updated info on user's stocks.
-* 203: BUY request successful. Returns updated info on user's stocks.
-* 204: INFO request successful. Returns info on user's stocks.
-* 205: STKI request successful. returns info on all stocks registered.
+* 202: SELL request successful. Returns updated info on user's stocks. Format: `stockName:quantity:expectedProfit`
+* 203: BUY request successful. Returns updated info on user's stocks.Format: `stockName:quantity:balance`
+* 204: INFO request successful. Returns info on user's stocks. Format: `stockName:quantity`, multiple messages possible
+* 205: STKI request successful. returns info on all stocks registered. Format: `stockName:quantity:sellingPrice`, multiple messages possible.
