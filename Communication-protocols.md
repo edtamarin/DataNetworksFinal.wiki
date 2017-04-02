@@ -30,6 +30,7 @@ As described above, data is separated with a colon when multiple segments are to
 * DEPT - deposit money
 ### Server to client
 In case the client command is deemed invalid, RNV (request not valid) is being sent in the data field.
+
 The codes for the server replies are as follows:
 * 101 : AUTH request failed. In that case no data is being sent.
 * 102 : SELL request failed. In the that case the reason for failure is being sent:
