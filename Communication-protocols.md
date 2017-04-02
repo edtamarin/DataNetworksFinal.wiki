@@ -45,5 +45,5 @@ The codes for the server replies are as follows:
 * 202: SELL request successful. Returns updated info on user's stocks. Format: `stockName:quantity:expectedProfit`
 * 203: BUY request successful. Returns updated info on user's stocks.Format: `stockName:quantity:balance`
 * 204: INFO request successful. Returns info on user's stocks. Format: `stockName:quantity`, multiple messages possible
-* 205: STKI request successful. Returns info on all stocks registered. Format: `stockName:quantity:sellingPrice`, multiple messages possible.
+* 205: STKI request successful. Returns info on all stocks registered. Format: `dealer:quantity:sellingPrice`, multiple messages possible.
 * 206: DEPT request successful. Returns balance.
